@@ -1,0 +1,15 @@
+services:
+  memcached:
+    image: memcached:1.6-alpine
+    container_name: hw-memcached
+    command: ["-m", "64", "-v"]
+    ports:
+      - "11211:11211"
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: hw-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
